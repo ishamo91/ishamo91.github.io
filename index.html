@@ -136,6 +136,11 @@ h2 { font: 900 clamp(2.8rem, 7vw, 6rem)/0.9 var(--display); text-transform: uppe
   opacity: 0; scale: 0.85; transition: opacity 0.2s ease, scale 0.25s ease;
 }
 .peek.on { opacity: 1; scale: 1; }
+.player .shot { position: relative; display: block; border-radius: 10px; overflow: hidden; }
+.player .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s ease; }
+.player .shot:hover img { transform: scale(1.02); }
+.play-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 24px; border-radius: 999px; background: var(--storm); color: var(--night); font-weight: 600; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+.peek img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
 .peek video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--deep); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
 .peek span { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--storm); color: var(--night); font-weight: 600; font-size: 0.85rem; }
 
@@ -279,7 +284,7 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
 
   <div class="facts" aria-label="At a glance">
     <div class="wrap">
-      <div class="fact"><b>4</b><span>Projects with gameplay video</span></div>
+      <div class="fact"><b>5</b><span>Featured projects</span></div>
       <div class="fact"><b>3</b><span>Fortnite islands built in UEFN</span></div>
       <div class="fact"><b>10</b><span>Enemy waves in Dead Man's Dock</span></div>
       <div class="fact"><b>2028</b><span>Graduating, Air University</span></div>
@@ -290,9 +295,14 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
     <div class="wrap">
       <div class="sec-head">
         <h2>Select a project</h2>
-        <p>Hover a title to see it running. Open one for the full video and the systems behind it.</p>
+        <p>Hover a title to see it running. Open one for the full video and the systems behind it, or play Emberfall Vale right in your browser.</p>
       </div>
       <ul class="levels">
+        <li><a class="level" href="#emberfall-vale" data-img="media/emberfall-vale.jpg">
+          <img class="thumb" src="media/emberfall-vale.jpg" alt="" loading="lazy">
+          <span class="t">Emberfall Vale</span>
+          <span class="m"><b>three.js, in browser</b>3D story adventure</span>
+        </a></li>
         <li><a class="level" href="#dead-mans-dock" data-video="media/dead-mans-dock.mp4">
           <img class="thumb" src="media/dead-mans-dock-hero.jpg" alt="" loading="lazy">
           <span class="t">Dead Man's Dock</span>
@@ -366,6 +376,43 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
 </div>
 
 <!-- ================= case studies ================= -->
+<article class="case" data-route="emberfall-vale" hidden>
+  <div class="wrap">
+    <a class="back" href="#work">← All projects</a>
+    <h1>Emberfall Vale</h1>
+    <p class="sum">A 3D story-driven action-adventure that runs in the browser. A stranger pulled from the river has to relight the Beacon before the Gloam, a fog that eats memories, swallows the valley.</p>
+    <div class="player"><a class="shot" href="https://ishamo91.github.io/Emberfall-Vale/" target="_blank" rel="noopener"><img src="media/emberfall-vale.jpg" alt="Emberfall Vale gameplay: the player beside a campfire near the village, with the minimap and health bar on screen"><span class="play-badge">Play in browser</span></a></div>
+    <dl class="specs">
+      <div><dt>Engine</dt><dd>three.js (WebGL)</dd></div>
+      <div><dt>Genre</dt><dd>3D action-adventure</dd></div>
+      <div><dt>Made with</dt><dd>Claude (AI-assisted)</dd></div>
+      <div><dt>Platform</dt><dd>Any desktop browser</dd></div>
+    </dl>
+    <div class="case-body">
+      <div>
+        <h2>The game</h2>
+        <p>You wake in a fogbound valley with no name and one word: Lisbet. Talk to the villagers, follow the objective tracker and journal, and push into the castle, forests and graveyard while bandits and ghosts stand in the way.</p>
+        <p>It runs in any desktop browser with no install, and scales from High to Low graphics for older computers.</p>
+      </div>
+      <ul class="systems">
+        <li><b>Open 3D valley</b><span>Village, castle, graveyard and forests in fog, with dynamic lights and bloom.</span></li>
+        <li><b>Story and quests</b><span>Acts, NPC dialogue, an objective tracker and a journal of tasks, memories and pages.</span></li>
+        <li><b>Combat</b><span>Sword strikes, dodge rolls with brief invulnerability, healing potions, bandits and ghosts.</span></li>
+        <li><b>Campfires</b><span>Rest to heal and save your progress.</span></li>
+        <li><b>Maps</b><span>A minimap and a full map with objective and campfire markers.</span></li>
+        <li><b>Settings</b><span>Volume, mouse sensitivity, three difficulties, ghosts on or off, and graphics presets.</span></li>
+      </ul>
+    </div>
+    <div class="case-foot">
+      <div class="links" style="margin-top:0">
+        <a class="btn hot" href="https://ishamo91.github.io/Emberfall-Vale/" target="_blank" rel="noopener">Play in browser</a>
+        <a class="btn" href="https://github.com/ishamo91/Emberfall-Vale" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <a class="next" href="#dead-mans-dock"><small>Next project</small><strong>Dead Man's Dock</strong></a>
+    </div>
+  </div>
+</article>
+
 <article class="case" data-route="dead-mans-dock" hidden>
   <div class="wrap">
     <a class="back" href="#work">← All projects</a>
@@ -497,7 +544,7 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
     </div>
     <div class="case-foot">
       <a class="btn hot" href="https://github.com/ishamo91/UEFN-1v1-Bot-Practice-Map" target="_blank" rel="noopener">View on GitHub</a>
-      <a class="next" href="#dead-mans-dock"><small>Next project</small><strong>Dead Man's Dock</strong></a>
+      <a class="next" href="#emberfall-vale"><small>Next project</small><strong>Emberfall Vale</strong></a>
     </div>
   </div>
 </article>
@@ -509,7 +556,7 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
   </div>
 </footer>
 
-<div class="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video><span>Open project</span></div>
+<div class="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video><img alt="" hidden><span>Open project</span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -635,9 +682,16 @@ footer .wrap { border-top: 1px solid var(--line); display: flex; justify-content
     var x = innerWidth / 2, y = innerHeight / 2, px = x, py = y, active = false;
     document.querySelectorAll('.level').forEach(function (row) {
       row.addEventListener('mouseenter', function () {
-        var src = row.dataset.video;
-        if (pv.getAttribute('src') !== src) { pv.setAttribute('src', src); }
-        var p = pv.play(); if (p && p.catch) p.catch(function () {});
+        var pi = peek.querySelector('img');
+        if (row.dataset.img) {
+          pv.pause(); pv.hidden = true; pi.hidden = false;
+          if (pi.getAttribute('src') !== row.dataset.img) pi.setAttribute('src', row.dataset.img);
+        } else {
+          pi.hidden = true; pv.hidden = false;
+          var src = row.dataset.video;
+          if (pv.getAttribute('src') !== src) { pv.setAttribute('src', src); }
+          var p = pv.play(); if (p && p.catch) p.catch(function () {});
+        }
         peek.classList.add('on'); active = true;
       });
       row.addEventListener('mouseleave', function () { peek.classList.remove('on'); active = false; pv.pause(); });
